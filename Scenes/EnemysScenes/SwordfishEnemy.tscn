@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dxooy4hh7vd3o"]
+
+[ext_resource type="Script" uid="uid://w0ut0ut3nabx" path="res://Enemys/SwordfishEnemy.cs" id="1_qoivn"]
+[ext_resource type="Script" uid="uid://be1tdebturpof" path="res://Enemys/SwordfishHitbox.cs" id="2_ayv10"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_5jln1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ecaba"]
+albedo_color = Color(0, 0.5254902, 1, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d02xf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p6k81"]
+
+[node name="SwordfishEnemy" type="CharacterBody3D" unique_id=1765279621 groups=["Enemy"]]
+script = ExtResource("1_qoivn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1790887533]
+mesh = SubResource("CapsuleMesh_5jln1")
+surface_material_override/0 = SubResource("StandardMaterial3D_ecaba")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1152465413]
+shape = SubResource("CapsuleShape3D_d02xf")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=974316165 groups=["DetectionArea"]]
+script = ExtResource("2_ayv10")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=568073191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.29752976, -0.94158626)
+shape = SubResource("BoxShape3D_p6k81")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=160877239]
+one_shot = true
+autostart = true

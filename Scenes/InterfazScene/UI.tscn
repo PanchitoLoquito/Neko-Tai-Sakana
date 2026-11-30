@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://cyp3eutbtpkpo"]
+
+[ext_resource type="Script" uid="uid://dishfl23xvl6r" path="res://Interfaz/Interfaz.cs" id="1_71738"]
+[ext_resource type="FontFile" uid="uid://circwvk3xlaah" path="res://Fonts/Hoshiko Satsuki.ttf" id="2_majjs"]
+[ext_resource type="FontFile" uid="uid://b18plyllg7u6j" path="res://Fonts/Retro Blendy.otf" id="3_osc5p"]
+[ext_resource type="FontFile" uid="uid://7inwb4q5wjbd" path="res://Fonts/digital-7.ttf" id="4_m427c"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ecaba"]
+font = ExtResource("2_majjs")
+font_size = 96
+font_color = Color(0.078431375, 0.16862746, 0.78039217, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecaba"]
+bg_color = Color(0.65222704, 2.0455568e-06, 1.4439226e-07, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kpnhw"]
+bg_color = Color(0.17570838, 0.48782152, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_kpnhw"]
+font = ExtResource("4_m427c")
+font_size = 64
+font_color = Color(1, 1, 0.5254902, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ulgex"]
+bg_color = Color(0.24477634, 0.24477643, 0.24477628, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qmerg"]
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Interfaz" type="CanvasLayer" unique_id=890264301]
+
+[node name="MarginContainer5" type="MarginContainer" parent="." unique_id=870898460]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="MarginContainer5" unique_id=1326094705]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("1_71738")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer5/Control" unique_id=1833706467]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -154.0
+offset_top = -167.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="Label" type="Label" parent="MarginContainer5/Control/MarginContainer" unique_id=1264079137]
+layout_mode = 2
+text = "67"
+label_settings = SubResource("LabelSettings_ecaba")
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer5/Control" unique_id=1893157495]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_right = 40.0
+grow_vertical = 0
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_bottom = 50
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer5/Control/MarginContainer2" unique_id=788044518]
+custom_minimum_size = Vector2(360, 25)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_osc5p")
+theme_override_styles/background = SubResource("StyleBoxFlat_ecaba")
+theme_override_styles/fill = SubResource("StyleBoxFlat_kpnhw")
+step = 1.0
+value = 50.0
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer5/Control" unique_id=2134889004]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+
+[node name="Label" type="Label" parent="MarginContainer5/Control/MarginContainer3" unique_id=314395750]
+layout_mode = 2
+text = "67"
+label_settings = SubResource("LabelSettings_kpnhw")
+
+[node name="MarginContainer4" type="MarginContainer" parent="MarginContainer5/Control" unique_id=1360000313]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer5/Control/MarginContainer4" unique_id=2016220275]
+custom_minimum_size = Vector2(150, 10)
+layout_mode = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_ulgex")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qmerg")
+step = 0.25
+show_percentage = false

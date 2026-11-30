@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cj4pnnrwah68k"]
+
+[ext_resource type="Script" uid="uid://bxy55h0hbh10r" path="res://Player/Player.cs" id="1_gntrk"]
+[ext_resource type="Script" uid="uid://cn6j4ynbw5hbg" path="res://Player/SpellSpawn.cs" id="2_gntrk"]
+[ext_resource type="Script" uid="uid://dvs30rolox2fl" path="res://Magic/MagicController.cs" id="3_gntrk"]
+[ext_resource type="PackedScene" uid="uid://cyp3eutbtpkpo" path="res://Scenes/InterfazScene/UI.tscn" id="4_3r7wx"]
+[ext_resource type="PackedScene" uid="uid://cfcyltq62ntah" path="res://Scenes/MenuScene/GameOver.tscn" id="5_o4r8k"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_kpjcp"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_kne1u"]
+
+[node name="Player" type="CharacterBody3D" unique_id=165426128]
+script = ExtResource("1_gntrk")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=425148972]
+mesh = SubResource("CapsuleMesh_kpjcp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=599400298]
+shape = SubResource("CapsuleShape3D_kne1u")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=113067729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.661606, -0.5)
+current = true
+near = 0.001
+
+[node name="SpellSpawn" type="Marker3D" parent="." unique_id=1624676349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01262575, 0.31565708, -1.077)
+script = ExtResource("2_gntrk")
+
+[node name="MagicController" type="Node" parent="." unique_id=1688141272]
+script = ExtResource("3_gntrk")
+
+[node name="Interfaz" parent="." unique_id=890264301 instance=ExtResource("4_3r7wx")]
+
+[node name="ShopInteract" type="CanvasLayer" parent="." unique_id=1558473380]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="ShopInteract" unique_id=842685626]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.68100005
+anchor_right = 0.5
+anchor_bottom = 0.68100005
+offset_left = -21.0
+offset_top = -21.288025
+offset_right = 21.0
+offset_bottom = 19.711975
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="ShopInteract/MarginContainer" unique_id=145356205]
+layout_mode = 2
+text = "Presiona E para curar (1500 puntos)"
+
+[node name="GameOver" parent="." unique_id=1688540279 instance=ExtResource("5_o4r8k")]
+visible = false

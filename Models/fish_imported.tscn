@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://b6xe2flh85j8b"]
+
+[ext_resource type="PackedScene" uid="uid://chlvsr1bvocq8" path="res://Models/fish.glb" id="1_hm5m0"]
+
+[node name="Sketchfab_Scene" unique_id=139576618 instance=ExtResource("1_hm5m0")]
+
+[node name="Sketchfab_model" parent="." index="0" unique_id=701586830]
+transform = Transform3D(0.5848944, 0.8111094, 1.110223e-16, -0.8111094, 0.5848944, -6.938894e-16, -5.131694e-16, 4.074284e-16, 1, 0, 0, 0)
+
+[node name="Line01" parent="Sketchfab_model/e3cbdc8bed7a412b8bc239299b476f5b_fbx/RootNode" parent_id_path=PackedInt32Array(2144114535) index="0" unique_id=977180894]
+transform = Transform3D(0.022903174, -0.022124493, -8.2894054e-05, -0.0004257802, -0.00056004757, 0.031836472, -0.022120554, -0.022896474, -0.0006986206, 0, 0, 0)

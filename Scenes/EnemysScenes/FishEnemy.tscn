@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://c81bg8wexbdg5"]
+
+[ext_resource type="Script" uid="uid://c6grw5kx41vo8" path="res://Enemys/FishEnemy.cs" id="1_5jln1"]
+[ext_resource type="Script" uid="uid://cvv7xkq17d7dk" path="res://Enemys/EnemyHitbox.cs" id="2_7m6bi"]
+[ext_resource type="PackedScene" uid="uid://b6xe2flh85j8b" path="res://Models/fish_imported.tscn" id="3_dckr0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_d02xf"]
+radius = 0.390625
+height = 1.9677734
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_p6k81"]
+size = Vector3(1, 1.7827148, 1.3369141)
+
+[node name="FishEnemy" type="CharacterBody3D" unique_id=1765279621 groups=["Enemy"]]
+script = ExtResource("1_5jln1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1152465413]
+shape = SubResource("CapsuleShape3D_d02xf")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=974316165 groups=["DetectionArea"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.40573674, -0.5067439)
+script = ExtResource("2_7m6bi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=568073191]
+transform = Transform3D(0.73740244, 0, 0, 0, 0.9144184, 0, 0, 0, 0.33511052, 0, 0.4925695, -0.13721722)
+shape = SubResource("BoxShape3D_p6k81")
+
+[node name="Cooldown" type="Timer" parent="." unique_id=160877239]
+wait_time = 2.5
+one_shot = true
+
+[node name="Sketchfab_Scene" parent="." unique_id=139576618 instance=ExtResource("3_dckr0")]
+transform = Transform3D(-6.993822e-09, -0.16, 0, 0.16, -6.993822e-09, 0, 0, 0, 0.16, 0, 0, 0)

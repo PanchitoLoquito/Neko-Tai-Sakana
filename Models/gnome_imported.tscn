@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c2r3e5nfeuhtc"]
+
+[ext_resource type="PackedScene" uid="uid://csgbyhhjg8qv6" path="res://Models/gnome.glb" id="1_7o2cx"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ecaba"]
+radius = 0.1484375
+height = 0.67185974
+
+[node name="gnome" unique_id=1186207003 instance=ExtResource("1_7o2cx")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="1" unique_id=1260561482]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25643587, 0)
+shape = SubResource("CapsuleShape3D_ecaba")

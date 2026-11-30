@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://sfnoqvse5es4"]
+
+[ext_resource type="Texture2D" uid="uid://ddw31uxu24jf1" path="res://Texturas/Chessboard/texture_09.png" id="1_id480"]
+[ext_resource type="Texture2D" uid="uid://b1vbls41hgqj" path="res://Texturas/Chessboard/texture_10.png" id="2_ibfkx"]
+[ext_resource type="PackedScene" uid="uid://cj4pnnrwah68k" path="res://Scenes/PlayerScenes/Player.tscn" id="3_llaw1"]
+[ext_resource type="PackedScene" uid="uid://c81bg8wexbdg5" path="res://Scenes/EnemysScenes/FishEnemy.tscn" id="4_ibfkx"]
+[ext_resource type="PackedScene" uid="uid://dxooy4hh7vd3o" path="res://Scenes/EnemysScenes/SwordfishEnemy.tscn" id="4_id480"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sb48q"]
+albedo_texture = ExtResource("1_id480")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_t88pq"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xkndl"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t88pq"]
+albedo_texture = ExtResource("2_ibfkx")
+
+[sub_resource type="PrismMesh" id="PrismMesh_xkndl"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_r0x5m"]
+data = PackedVector3Array(0, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0, 0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, -0.5, 0, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[node name="Node3D" type="Node3D" unique_id=1068153085]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=18078295]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(1, 1, 0.70980394, 1)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1163085972]
+transform = Transform3D(25, 0, 0, 0, 25, 0, 0, 0, 25, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_sb48q")
+mesh = SubResource("PlaneMesh_t88pq")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=990154132]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=491954761]
+shape = SubResource("ConcavePolygonShape3D_xkndl")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1749285442]
+transform = Transform3D(10, 0, 0, 0, 4.362, 0, 0, 0, 3.02, 7.7564154, 2.1687021, 0)
+material_override = SubResource("StandardMaterial3D_t88pq")
+mesh = SubResource("PrismMesh_xkndl")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D2" unique_id=1941323558]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D2/StaticBody3D" unique_id=1483972043]
+shape = SubResource("ConcavePolygonShape3D_r0x5m")
+
+[node name="Player" parent="." unique_id=165426128 instance=ExtResource("3_llaw1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18086052, 1, -0.3498478)
+
+[node name="FishEnemy" parent="." unique_id=1765279621 instance=ExtResource("4_ibfkx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.077717, 1.0000038, -19.789343)
+
+[node name="SwordfishEnemy" parent="." unique_id=1327989209 instance=ExtResource("4_id480")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.055357, 1, -18.416777)

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://p5rwgasd2v5n"]
+
+[ext_resource type="FontFile" uid="uid://circwvk3xlaah" path="res://Fonts/Hoshiko Satsuki.ttf" id="1_6bjgm"]
+[ext_resource type="Script" uid="uid://cactsv0cxalyp" path="res://Efects/DamageText.cs" id="1_jcca0"]
+
+[node name="DamageText" type="Area3D" unique_id=1337219586 groups=["DetectionArea"]]
+script = ExtResource("1_jcca0")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=667754288]
+billboard = 1
+text = "-10"
+font = ExtResource("1_6bjgm")
+font_size = 96
+outline_size = 30
+
+[node name="TextTimer" type="Timer" parent="." unique_id=588518310]
+one_shot = true

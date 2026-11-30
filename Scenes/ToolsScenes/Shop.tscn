@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dkfx773j5ns2v"]
+
+[ext_resource type="PackedScene" uid="uid://c2r3e5nfeuhtc" path="res://Models/gnome_imported.tscn" id="1_d27qc"]
+[ext_resource type="Script" uid="uid://dcx547gbcunll" path="res://Tools/Shop.cs" id="2_rwdo5"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ecaba"]
+radius = 1.0
+
+[node name="Shop" type="Node3D" unique_id=325074623]
+
+[node name="gnome" parent="." unique_id=1186207003 instance=ExtResource("1_d27qc")]
+
+[node name="ZonaCompra" type="Area3D" parent="." unique_id=859312951]
+script = ExtResource("2_rwdo5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ZonaCompra" unique_id=181289772 groups=["DetectionArea"]]
+shape = SubResource("CylinderShape3D_ecaba")

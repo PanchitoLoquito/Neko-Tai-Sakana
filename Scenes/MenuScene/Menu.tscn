@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dwfp1fcntgfyf"]
+
+[ext_resource type="Script" uid="uid://b1etnj2ms83di" path="res://Menu/Menu.cs" id="1_15suo"]
+[ext_resource type="Texture2D" uid="uid://nbfbdajcwulv" path="res://Texturas/Menu/Neko Tai Sakana.png" id="2_qqatw"]
+[ext_resource type="FontFile" uid="uid://circwvk3xlaah" path="res://Fonts/Hoshiko Satsuki.ttf" id="3_1h3k6"]
+
+[node name="Control" type="Control" unique_id=222333986]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_15suo")
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1100105145]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="MarginContainer2" unique_id=1774785962]
+layout_mode = 2
+texture = ExtResource("2_qqatw")
+expand_mode = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer2/TextureRect" unique_id=1065470535]
+layout_mode = 0
+offset_left = 444.0
+offset_top = 528.0
+offset_right = 711.0
+offset_bottom = 591.0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+
+[node name="Exit" type="Button" parent="MarginContainer2/TextureRect/MarginContainer2" unique_id=896830695]
+layout_mode = 2
+flat = true
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer2/TextureRect" unique_id=1760130118]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.786
+anchor_right = 0.5
+anchor_bottom = 0.786
+offset_left = -156.0
+offset_top = -58.328003
+offset_right = 155.0
+offset_bottom = 4.671997
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Start" type="Button" parent="MarginContainer2/TextureRect/MarginContainer" unique_id=609273886]
+layout_mode = 2
+flat = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer2/TextureRect" unique_id=1201470575]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="MarginContainer2/TextureRect/MarginContainer3" unique_id=986874049]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_1h3k6")
+text = "(Este fondo fue creado con IA por falta de tiempo y talento pedimos disculpas)"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="MarginContainer2/TextureRect/MarginContainer2/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="MarginContainer2/TextureRect/MarginContainer/Start" to="." method="_on_start_pressed"]

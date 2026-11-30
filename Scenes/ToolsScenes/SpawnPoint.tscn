@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://di74bhyg2w64w"]
+
+[ext_resource type="Script" uid="uid://b8a1f4nor0rbc" path="res://Tools/SpawnPoint.cs" id="1_2648h"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ecaba"]
+
+[node name="SpawnPoint" type="Area3D" unique_id=1149390618 groups=["SpawnPoints"]]
+script = ExtResource("1_2648h")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=455744862]
+shape = SubResource("BoxShape3D_ecaba")
+
+[node name="CooldownSpawn" type="Timer" parent="." unique_id=1820029322]
+wait_time = 3.0
+one_shot = true

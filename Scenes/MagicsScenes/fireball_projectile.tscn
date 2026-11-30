@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bqkpj5fdwcsfl"]
+
+[ext_resource type="Script" uid="uid://c3kt5dogmkj4t" path="res://Magic/FireballProjectile.cs" id="1_c01ks"]
+[ext_resource type="Texture2D" uid="uid://hn0jdrstp4bc" path="res://Texturas/Magic/Texture_Fireball.png" id="2_372f4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ohcny"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+albedo_texture = ExtResource("2_372f4")
+albedo_texture_force_srgb = true
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="Curve" id="Curve_bnt12"]
+_data = [Vector2(0.6013514, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_81l3u"]
+texture_mode = 1
+curve = SubResource("Curve_bnt12")
+
+[sub_resource type="Gradient" id="Gradient_dh7xx"]
+offsets = PackedFloat32Array(0.18032786, 0.37704918, 0.5163934)
+colors = PackedColorArray(1, 1, 1, 1, 0.654902, 0.08627451, 0.08627451, 1, 0.06879827, 0.06879828, 0.06879828, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_refb4"]
+gradient = SubResource("Gradient_dh7xx")
+
+[sub_resource type="Curve" id="Curve_lbemr"]
+_data = [Vector2(0, 0.516854), 0.0, 0.95743954, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_h5orx"]
+curve = SubResource("Curve_lbemr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_x6ul8"]
+lifetime_randomness = 0.8
+particle_flag_rotate_y = true
+emission_shape = 1
+emission_sphere_radius = 0.2
+angle_min = -179.99998
+angle_max = 180.00002
+direction = Vector3(0, 1, 0)
+spread = 15.0
+initial_velocity_min = 1.0
+initial_velocity_max = 2.0
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 0.49997765
+gravity = Vector3(0, 1, 0)
+scale_min = 0.9
+scale_max = 1.4
+scale_curve = SubResource("CurveTexture_h5orx")
+color = Color(2.7083335, 1.4346476, 0.5204698, 1)
+color_ramp = SubResource("GradientTexture1D_refb4")
+alpha_curve = SubResource("CurveTexture_81l3u")
+
+[sub_resource type="QuadMesh" id="QuadMesh_2hxfy"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bnt12"]
+
+[node name="FireballProjectile" type="Area3D" unique_id=1919254471]
+script = ExtResource("1_c01ks")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1864009199]
+material_override = SubResource("StandardMaterial3D_ohcny")
+amount = 50
+lifetime = 1.2
+process_material = SubResource("ParticleProcessMaterial_x6ul8")
+draw_pass_1 = SubResource("QuadMesh_2hxfy")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1898608063]
+light_color = Color(1, 0.3254902, 0.21176471, 1)
+light_energy = 5.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1517273959]
+shape = SubResource("SphereShape3D_bnt12")
+
+[node name="Timer" type="Timer" parent="." unique_id=1270821238]
+wait_time = 3.0
+one_shot = true

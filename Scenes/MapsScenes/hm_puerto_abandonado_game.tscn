@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://ckkno5v1wjcjs"]
+
+[ext_resource type="PackedScene" uid="uid://c2w8onclqrv5x" path="res://Scenes/MapsScenes/hm_puerto_abandonado.tscn" id="1_5abpp"]
+[ext_resource type="PackedScene" uid="uid://cj4pnnrwah68k" path="res://Scenes/PlayerScenes/Player.tscn" id="2_4phdv"]
+[ext_resource type="PackedScene" uid="uid://di74bhyg2w64w" path="res://Scenes/ToolsScenes/SpawnPoint.tscn" id="3_mc0vo"]
+[ext_resource type="Texture2D" uid="uid://crfikywryb61l" path="res://SkyBox/pizzo_pernice_puresky_4k.hdr" id="4_4phdv"]
+[ext_resource type="PackedScene" uid="uid://dkfx773j5ns2v" path="res://Scenes/ToolsScenes/Shop.tscn" id="5_mc0vo"]
+[ext_resource type="PackedScene" uid="uid://y08tvsasolca" path="res://Scenes/ToolsScenes/Water.tscn" id="6_uw5nj"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_ulgex"]
+panorama = ExtResource("4_4phdv")
+
+[sub_resource type="Sky" id="Sky_mc0vo"]
+sky_material = SubResource("PanoramaSkyMaterial_ulgex")
+
+[sub_resource type="Environment" id="Environment_ecaba"]
+background_mode = 2
+sky = SubResource("Sky_mc0vo")
+
+[node name="Node3D" type="Node3D" unique_id=1382468119]
+
+[node name="SpawnPoint" parent="." unique_id=1149390618 instance=ExtResource("3_mc0vo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.224469, 2.161541, -17.17453)
+
+[node name="SpawnPoint2" parent="." unique_id=1196155513 instance=ExtResource("3_mc0vo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.124474, 2.1230922, -11.175443)
+
+[node name="SpawnPoint3" parent="." unique_id=1170975776 instance=ExtResource("3_mc0vo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.890366, 2.5026174, -52.97657)
+
+[node name="SpawnPoint4" parent="." unique_id=1494052466 instance=ExtResource("3_mc0vo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.428757, 1.9555886, -51.964382)
+
+[node name="SpawnPoint5" parent="." unique_id=871592537 instance=ExtResource("3_mc0vo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.952688, 2.7579074, -54.849644)
+
+[node name="hm_puerto_abandonado" parent="." unique_id=1913065342 instance=ExtResource("1_5abpp")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=353592845]
+environment = SubResource("Environment_ecaba")
+
+[node name="Shop" parent="." unique_id=325074623 instance=ExtResource("5_mc0vo")]
+transform = Transform3D(0.13927138, 0, -1.995145, 0, 2, 0, 1.995145, 0, 0.13927138, 18.659927, 1.2239082, -29.018345)
+
+[node name="Water" parent="." unique_id=1656212340 instance=ExtResource("6_uw5nj")]
+transform = Transform3D(195.03911, 0, 0, 0, 1, 0, 0, 0, 155.11919, 16.738884, 0, -29.089607)
+
+[node name="Player" parent="." unique_id=165426128 instance=ExtResource("2_4phdv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.35987, 2.2191997, -10.394936)
